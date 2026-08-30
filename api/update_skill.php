@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-require_once "classes/Skill.php";
+require_once __DIR__ . "/../classes/Skill.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     echo json_encode(array("success" => false, "message" => "Invalid request"));
