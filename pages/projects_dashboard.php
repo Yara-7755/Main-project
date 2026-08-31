@@ -44,7 +44,6 @@ $projects = $project->getAll();
 
 
     <!-- TOP BAR -->
-
     <div class="dash-topbar">
 
         <h1 class="dash-title">
@@ -63,6 +62,7 @@ $projects = $project->getAll();
         </a>
 
     </div>
+    <button class="btn-send" onclick="openAdd()">➕ Add Project</button>
 
 
 
@@ -317,7 +317,19 @@ $projects = $project->getAll();
 
     </div>
 
-
+    <div id="addModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h2 class="modal-title">➕ Add <span>Project</span></h2>
+            <input class="form-field" type="text" id="addTitle" placeholder="Project Title" />
+            <input class="form-field" type="text" id="addDesc" placeholder="Description" />
+            <input class="form-field" type="text" id="addTech" placeholder="Tech e.g: HTML, PHP" />
+            <input class="form-field" type="text" id="addLink" placeholder="Project Link" />
+            <div class="modal-actions">
+                <button class="btn-send" onclick="saveAdd()">Save Project</button>
+                <button class="btn-cancel" onclick="closeAdd()">Cancel</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 
@@ -325,9 +337,7 @@ $projects = $project->getAll();
 <script>
 
 
-    /* =========================================================
-       DELETE PROJECT
-       ========================================================= */
+
 
     function deleteProject(id) {
 
@@ -347,12 +357,7 @@ $projects = $project->getAll();
 
 
         var request = new XMLHttpRequest();
-
-        request.open(
-            "POST",
-            "delete_project.php"
-        );
-
+        request.open("POST", "../api/delete_project.php");
 
         request.onload = function() {
 
@@ -390,9 +395,7 @@ $projects = $project->getAll();
 
 
 
-    /* =========================================================
-       OPEN EDIT MODAL
-       ========================================================= */
+
 
     function openEdit(
         id,
@@ -485,10 +488,7 @@ $projects = $project->getAll();
 
         var request = new XMLHttpRequest();
 
-        request.open(
-            "POST",
-            "update_project.php"
-        );
+        request.open("POST", "../api/update_project.php");
 
 
         request.onload = function() {
@@ -563,6 +563,53 @@ $projects = $project->getAll();
         }, 3000);
     }
 
+    function openAdd() {
+        document.getElementById("addTitle").value = "";
+        document.getElementById("addDesc").value = "";
+        document.getElementById("addTech").value = "";
+        document.getElementById("addLink").value = "";
+        document.getElementById("addModal").style.display = "flex";
+    }
+
+    function closeAdd() {
+        document.getElementById("addModal").style.display = "none";
+    }
+
+    function saveAdd() {
+        var title = document.getElementById("addTitle").value;
+        var desc  = document.getElementById("addDesc").value;
+        var tech  = document.getElementById("addTech").value;
+        var link  = document.getElementById("addLink").value;
+
+        if (title == "" || desc == "" || tech == "" || link == "") {
+            showFeedback("error", "⚠️ Please fill in all fields.");
+            return;
+        }
+
+        var formData = new FormData();
+        formData.append("title", title);
+        formData.append("desc", desc);
+        formData.append("tech", tech);
+        formData.append("link", link);
+
+        var request = new XMLHttpRequest();
+        request.open("POST", "../api/add_project.php");
+
+        request.onload = function() {
+            var result = JSON.parse(request.responseText);
+            if (result.success == true) {
+                closeAdd();
+                showFeedback("success", "✅ Project added successfully!");
+                setTimeout(function() {
+                    location.reload();
+                }, 1000);
+            } else {
+                showFeedback("error", "⚠️ " + result.message);
+            }
+        };
+
+        request.send(formData);
+    }
 </script>
 
 

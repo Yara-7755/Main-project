@@ -46,34 +46,42 @@ $skills = $skill->getAll();
     <!-- TOP BAR -->
 
     <div class="dash-topbar">
-
         <h1 class="dash-title">
-
-            🎯
-            <span>Skills</span>
-
+            🎯 <span>Skills</span>
         </h1>
 
-
-        <a
-                href="dashboard.php"
-                class="btn-logout"
-        >
-            ← Back
-        </a>
-
+        <div>
+            <button class="btn-send" onclick="openAdd()">+ Add Skill</button>
+            <a href="dashboard.php" class="btn-logout">← Back</a>
+        </div>
     </div>
 
-
-
-    <!-- FEEDBACK -->
-
+    <!-- MAIN FEEDBACK -->
     <div
             id="skillFeedback"
             class="form-feedback"
     ></div>
 
+    <!-- ADD MODAL -->
+    <div id="addModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h2 class="modal-title">
+                ➕ Add <span>Skill</span>
+            </h2>
 
+            <div id="addModalFeedback" class="form-feedback"></div>
+
+            <input class="form-field" type="text" id="addIcon" placeholder="Image URL / Icon Path" />
+            <input class="form-field" type="text" id="addName" placeholder="Skill Name" />
+            <input class="form-field" type="text" id="addDesc" placeholder="Description" />
+            <input class="form-field" type="number" id="addLevel" placeholder="Level (0-100)" min="0" max="100" />
+
+            <div class="modal-actions">
+                <button class="btn-send" onclick="saveAdd()">Add Skill</button>
+                <button class="btn-cancel" onclick="closeAdd()">Cancel</button>
+            </div>
+        </div>
+    </div>
 
     <!-- TABLE -->
 
@@ -253,6 +261,8 @@ $skills = $skill->getAll();
 
             </h2>
 
+            <div id="editModalFeedback" class="form-feedback"></div>
+
 
             <input
                     type="hidden"
@@ -325,6 +335,22 @@ $skills = $skill->getAll();
 
 <script>
 
+    /* =========================================================
+       FEEDBACK FUNCTION
+       ========================================================= */
+
+    function showFeedback(type, message, targetId = "skillFeedback") {
+        var feedback = document.getElementById(targetId);
+        if (!feedback) return;
+
+        feedback.className = "form-feedback " + type;
+        feedback.textContent = message;
+
+        setTimeout(function() {
+            feedback.className = "form-feedback";
+            feedback.textContent = "";
+        }, 3000);
+    }
 
     /* =========================================================
        DELETE SKILL
@@ -332,247 +358,177 @@ $skills = $skill->getAll();
 
     function deleteSkill(id) {
 
-        if (!confirm(
-            "Are you sure you want to delete this skill?"
-        )) {
+        if (!confirm("Are you sure you want to delete this skill?")) {
             return;
         }
 
-
         var formData = new FormData();
-
         formData.append("id", id);
 
-
         var request = new XMLHttpRequest();
-
-        request.open(
-            "POST",
-            "delete_skill.php"
-        );
-
+        request.open("POST", "../api/delete_skill.php");
 
         request.onload = function() {
-
-            var result =
-                JSON.parse(request.responseText);
-
-
-            if (result.success == true) {
-
-                document
-                    .getElementById("row-" + id)
-                    .remove();
-
-
-                showFeedback(
-                    "success",
-                    "✅ Skill deleted successfully!"
-                );
-
+            if (request.status === 200) {
+                try {
+                    var result = JSON.parse(request.responseText);
+                    if (result.success === true) {
+                        var row = document.getElementById("row-" + id);
+                        if (row) row.remove();
+                        showFeedback("success", "✅ Skill deleted successfully!");
+                    } else {
+                        showFeedback("error", "⚠️ " + result.message);
+                    }
+                } catch (e) {
+                    showFeedback("error", "⚠️ Server Error: Invalid response format.");
+                }
             } else {
-
-                showFeedback(
-                    "error",
-                    "⚠️ " + result.message
-                );
-
+                showFeedback("error", "⚠️ HTTP Error: " + request.status);
             }
-
         };
-
 
         request.send(formData);
     }
 
-
-
     /* =========================================================
-       OPEN EDIT
+       OPEN / CLOSE EDIT
        ========================================================= */
 
-    function openEdit(
-        id,
-        icon,
-        name,
-        desc,
-        level
-    ) {
+    function openEdit(id, icon, name, desc, level) {
+        document.getElementById("editId").value = id;
+        document.getElementById("editIcon").value = icon;
+        document.getElementById("editName").value = name;
+        document.getElementById("editDesc").value = desc;
+        document.getElementById("editLevel").value = level;
 
-        document.getElementById("editId").value =
-            id;
-
-        document.getElementById("editIcon").value =
-            icon;
-
-        document.getElementById("editName").value =
-            name;
-
-        document.getElementById("editDesc").value =
-            desc;
-
-        document.getElementById("editLevel").value =
-            level;
-
-
-        document.getElementById("editModal")
-            .style.display = "flex";
+        document.getElementById("editModal").style.display = "flex";
     }
-
-
-
-    /* =========================================================
-       CLOSE EDIT
-       ========================================================= */
 
     function closeEdit() {
-
-        document.getElementById("editModal")
-            .style.display = "none";
+        document.getElementById("editModal").style.display = "none";
     }
-
-
 
     /* =========================================================
        SAVE EDIT
        ========================================================= */
 
     function saveEdit() {
+        var id = document.getElementById("editId").value;
+        var icon = document.getElementById("editIcon").value.trim();
+        var name = document.getElementById("editName").value.trim();
+        var desc = document.getElementById("editDesc").value.trim();
+        var level = document.getElementById("editLevel").value.trim();
 
-        var id =
-            document.getElementById("editId").value;
-
-        var icon =
-            document.getElementById("editIcon").value;
-
-        var name =
-            document.getElementById("editName").value;
-
-        var desc =
-            document.getElementById("editDesc").value;
-
-        var level =
-            document.getElementById("editLevel").value;
-
-
-        if (
-            icon == "" ||
-            name == "" ||
-            desc == "" ||
-            level == ""
-        ) {
-
-            showFeedback(
-                "error",
-                "⚠️ Please fill in all fields."
-            );
-
+        if (icon === "" || name === "" || desc === "" || level === "") {
+            showFeedback("error", "⚠️ Please fill in all fields.", "editModalFeedback");
             return;
         }
-
 
         if (level < 0 || level > 100) {
-
-            showFeedback(
-                "error",
-                "⚠️ Level must be between 0 and 100."
-            );
-
+            showFeedback("error", "⚠️ Level must be between 0 and 100.", "editModalFeedback");
             return;
         }
 
-
         var formData = new FormData();
-
         formData.append("id", id);
         formData.append("icon", icon);
         formData.append("name", name);
         formData.append("desc", desc);
         formData.append("level", level);
 
-
         var request = new XMLHttpRequest();
-
-        request.open(
-            "POST",
-            "update_skill.php"
-        );
-
+        request.open("POST", "../api/update_skill.php");
 
         request.onload = function() {
-
-            var result =
-                JSON.parse(request.responseText);
-
-
-            if (result.success == true) {
-
-                closeEdit();
-
-
-                showFeedback(
-                    "success",
-                    "✅ Skill updated successfully!"
-                );
-
-
-                setTimeout(function() {
-
-                    location.reload();
-
-                }, 1500);
-
-
+            if (request.status === 200) {
+                try {
+                    var result = JSON.parse(request.responseText);
+                    if (result.success === true) {
+                        closeEdit();
+                        showFeedback("success", "✅ Skill updated successfully!");
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showFeedback("error", "⚠️ " + result.message, "editModalFeedback");
+                    }
+                } catch (e) {
+                    showFeedback("error", "⚠️ Response Error: Check PHP file response.", "editModalFeedback");
+                }
             } else {
-
-                showFeedback(
-                    "error",
-                    "⚠️ " + result.message
-                );
-
+                showFeedback("error", "⚠️ Server Error Code: " + request.status, "editModalFeedback");
             }
-
         };
-
 
         request.send(formData);
     }
 
-
-
     /* =========================================================
-       FEEDBACK
+       ADD SKILL
        ========================================================= */
 
-    function showFeedback(
-        type,
-        message
-    ) {
+    function openAdd() {
+        document.getElementById("addIcon").value = "";
+        document.getElementById("addName").value = "";
+        document.getElementById("addDesc").value = "";
+        document.getElementById("addLevel").value = "";
 
-        var feedback =
-            document.getElementById(
-                "skillFeedback"
-            );
-
-
-        feedback.className =
-            "form-feedback " + type;
-
-
-        feedback.textContent =
-            message;
-
-
-        setTimeout(function() {
-
-            feedback.className =
-                "form-feedback";
-
-        }, 3000);
+        document.getElementById("addModal").style.display = "flex";
     }
 
-</script>
+    function closeAdd() {
+        document.getElementById("addModal").style.display = "none";
+    }
 
+    function saveAdd() {
+        var icon = document.getElementById("addIcon").value.trim();
+        var name = document.getElementById("addName").value.trim();
+        var desc = document.getElementById("addDesc").value.trim();
+        var level = document.getElementById("addLevel").value.trim();
+
+        if (icon === "" || name === "" || desc === "" || level === "") {
+            showFeedback("error", "⚠️ Please fill in all fields.", "addModalFeedback");
+            return;
+        }
+
+        if (level < 0 || level > 100) {
+            showFeedback("error", "⚠️ Level must be between 0 and 100.", "addModalFeedback");
+            return;
+        }
+
+        var formData = new FormData();
+        formData.append("icon", icon);
+        formData.append("name", name);
+        formData.append("desc", desc);
+        formData.append("level", level);
+
+        var request = new XMLHttpRequest();
+        request.open("POST", "../api/add_skill.php");
+
+        request.onload = function() {
+            if (request.status === 200) {
+                try {
+                    var result = JSON.parse(request.responseText);
+                    if (result.success === true) {
+                        closeAdd();
+                        showFeedback("success", "✅ Skill added successfully!");
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showFeedback("error", "⚠️ " + result.message, "addModalFeedback");
+                    }
+                } catch (e) {
+                    showFeedback("error", "⚠️ Invalid response from server.", "addModalFeedback");
+                }
+            } else {
+                showFeedback("error", "⚠️ Server HTTP Error: " + request.status, "addModalFeedback");
+            }
+        };
+
+        request.send(formData);
+    }
+</script>
 
 </body>
 
