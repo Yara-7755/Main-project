@@ -1,0 +1,995 @@
+/* =========================================================
+   PORTFOLIO ADMIN DASHBOARD
+   Modern • Elegant • Soft
+   ========================================================= */
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3d3937;
+    background: #f8f5f1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   COLOR VARIABLES
+   ========================================================= */
+
+:root {
+    --cream: #f8f5f1;
+    --cream-dark: #f1ebe5;
+
+    --white: #ffffff;
+
+    --rose: #c98f9f;
+    --rose-dark: #ad7183;
+    --rose-light: #f1dce2;
+    --rose-pale: #faf0f3;
+
+    --text: #3d3937;
+    --text-light: #77706c;
+    --muted: #9b938e;
+
+    --border: #e7ded8;
+    --border-dark: #d6c9c1;
+
+    --success: #789b86;
+    --success-bg: #edf5ef;
+
+    --danger: #c47d7d;
+    --danger-bg: #fbefef;
+
+    --shadow-soft:
+            0 12px 35px rgba(76, 57, 48, 0.08);
+
+    --shadow-small:
+            0 5px 18px rgba(76, 57, 48, 0.07);
+
+    --radius: 20px;
+}
+
+
+/* =========================================================
+   GENERAL DASHBOARD
+   ========================================================= */
+
+.dash-page {
+    min-height: 100vh;
+    background:
+            radial-gradient(
+                    circle at top right,
+                    rgba(241, 220, 226, 0.55),
+                    transparent 30%
+            ),
+            var(--cream);
+}
+
+
+/* Main container */
+
+.dash-main {
+    width: min(1380px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 48px 0 70px;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.dash-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 28px;
+    margin-bottom: 38px;
+
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.dash-title {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+}
+
+.dash-title span {
+    color: var(--rose);
+}
+
+
+/* user section */
+
+.dash-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dash-avatar {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--rose-light);
+    color: var(--rose-dark);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    border: 1px solid #e7cbd3;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    height: 44px;
+
+    padding: 0 22px;
+
+    border: 1px solid var(--border-dark);
+    border-radius: 30px;
+
+    background: var(--white);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.btn-logout:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   WELCOME BOX
+   ========================================================= */
+
+.welcome {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 28px 32px;
+
+    margin-bottom: 38px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-small);
+}
+
+.welcome-icon {
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: var(--rose-pale);
+
+    font-size: 25px;
+}
+
+.welcome p {
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.dash-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.dash-card {
+    position: relative;
+
+    padding: 30px;
+
+    min-height: 190px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-small);
+
+    overflow: hidden;
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
+}
+
+.dash-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: -30px;
+    bottom: -35px;
+
+    border-radius: 50%;
+
+    background: var(--rose-pale);
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #dfc2cb;
+
+    box-shadow: var(--shadow-soft);
+}
+
+.dash-card-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: var(--rose-pale);
+
+    font-size: 25px;
+
+    margin-bottom: 22px;
+}
+
+.dash-card-label {
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--text);
+
+    margin-bottom: 7px;
+}
+
+.dash-card-sub {
+    color: var(--text-light);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+
+.messages-table-wrap {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow-x: auto;
+
+    box-shadow: var(--shadow-small);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.messages-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 850px;
+}
+
+.messages-table thead {
+    background: var(--rose-pale);
+}
+
+.messages-table th {
+    padding: 19px 22px;
+
+    text-align: left;
+
+    color: var(--rose-dark);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.messages-table td {
+    padding: 20px 22px;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    border-bottom: 1px solid #eee8e4;
+
+    vertical-align: middle;
+}
+
+.messages-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.messages-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.messages-table tbody tr:hover {
+    background: #fcfaf8;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+.messages-table td a {
+    color: var(--rose-dark);
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.messages-table td a:hover {
+    color: var(--rose);
+}
+
+
+/* =========================================================
+   TECH TAG
+   ========================================================= */
+
+.tech-tag {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: var(--rose-pale);
+
+    color: var(--rose-dark);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   SKILL ICON
+   ========================================================= */
+
+.messages-table img {
+    width: 42px !important;
+    height: 42px !important;
+
+    padding: 5px;
+
+    border-radius: 12px;
+
+    background: #faf8f6;
+}
+
+
+/* =========================================================
+   SKILL BAR
+   ========================================================= */
+
+.skill-bar-wrap {
+    width: 110px !important;
+    height: 7px;
+
+    margin-bottom: 7px;
+
+    background: #eee7e3;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.skill-bar {
+    height: 100%;
+
+    background: var(--rose);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.btn-edit,
+.btn-delete {
+    min-width: 92px;
+
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.btn-edit {
+    background: var(--rose-pale);
+
+    color: var(--rose-dark);
+
+    border: 1px solid #e9ccd4;
+
+    margin-bottom: 7px;
+}
+
+.btn-edit:hover {
+    background: var(--rose);
+
+    border-color: var(--rose);
+
+    color: white;
+}
+
+.btn-delete {
+    background: var(--white);
+
+    color: var(--danger);
+
+    border: 1px solid #e8c4c4;
+}
+
+.btn-delete:hover {
+    background: var(--danger-bg);
+
+    border-color: var(--danger);
+}
+
+
+/* =========================================================
+   FEEDBACK
+   ========================================================= */
+
+.form-feedback {
+    min-height: 0;
+
+    margin-bottom: 20px;
+
+    padding: 0;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.form-feedback.success,
+.form-feedback.error {
+    padding: 13px 17px;
+}
+
+.form-feedback.success {
+    background: var(--success-bg);
+
+    color: var(--success);
+
+    border: 1px solid #d7e8dc;
+}
+
+.form-feedback.error {
+    background: var(--danger-bg);
+
+    color: var(--danger);
+
+    border: 1px solid #efd4d4;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(61, 57, 55, 0.38);
+
+    backdrop-filter: blur(5px);
+}
+
+.modal-box {
+    width: min(520px, 100%);
+
+    padding: 34px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    box-shadow: 0 25px 70px rgba(50, 40, 35, 0.18);
+
+    animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-title {
+    margin-bottom: 25px;
+
+    color: var(--text);
+
+    font-size: 23px;
+}
+
+.modal-title span {
+    color: var(--rose);
+}
+
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+.form-field {
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 17px;
+
+    margin-bottom: 14px;
+
+    background: #fcfaf8;
+
+    border: 1px solid var(--border-dark);
+
+    border-radius: 12px;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.form-field::placeholder {
+    color: #aaa19b;
+}
+
+.form-field:focus {
+    background: white;
+
+    border-color: var(--rose);
+
+    box-shadow:
+            0 0 0 4px rgba(201, 143, 159, 0.12);
+}
+
+
+/* =========================================================
+   MODAL ACTIONS
+   ========================================================= */
+
+.modal-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+.btn-send,
+.btn-cancel {
+    flex: 1;
+
+    height: 47px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.btn-send {
+    border: 1px solid var(--rose);
+
+    background: var(--rose);
+
+    color: white;
+}
+
+.btn-send:hover {
+    background: var(--rose-dark);
+
+    border-color: var(--rose-dark);
+}
+
+.btn-cancel {
+    border: 1px solid var(--border-dark);
+
+    background: white;
+
+    color: var(--text-light);
+}
+
+.btn-cancel:hover {
+    background: var(--cream);
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+            radial-gradient(
+                    circle at 20% 20%,
+                    rgba(241, 220, 226, 0.75),
+                    transparent 35%
+            ),
+            radial-gradient(
+                    circle at 85% 80%,
+                    rgba(239, 228, 219, 0.75),
+                    transparent 35%
+            ),
+            var(--cream);
+}
+
+
+/* Login box */
+
+.login-box {
+    width: min(460px, 100%);
+
+    padding: 45px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    border: 1px solid var(--border);
+
+    border-radius: 25px;
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* small decorative top */
+
+.login-box::before {
+    content: "";
+
+    display: block;
+
+    width: 48px;
+    height: 5px;
+
+    margin-bottom: 28px;
+
+    border-radius: 10px;
+
+    background: var(--rose);
+}
+
+
+/* Login title */
+
+.login-title {
+    color: var(--text);
+
+    font-size: 31px;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.login-sub {
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+}
+
+
+/* Login inputs */
+
+.login-box .form-field {
+    height: 53px;
+
+    background: #fbf9f7;
+
+    margin-bottom: 14px;
+}
+
+
+/* Login button */
+
+.btn-login {
+    width: 100%;
+
+    height: 53px;
+
+    margin-top: 7px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: var(--rose);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.btn-login:hover {
+    background: var(--rose-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+            0 8px 20px rgba(173, 113, 131, 0.2);
+}
+
+
+/* Error */
+
+.error-msg {
+    padding: 12px 15px;
+
+    margin-bottom: 17px;
+
+    border-radius: 10px;
+
+    background: var(--danger-bg);
+
+    border: 1px solid #efd4d4;
+
+    color: var(--danger);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dash-main {
+        width: min(92%, 900px);
+    }
+
+    .dash-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-card {
+        min-height: 160px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .dash-main {
+        width: calc(100% - 30px);
+
+        padding: 28px 0 50px;
+    }
+
+    .dash-topbar {
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .dash-title {
+        font-size: 24px;
+    }
+
+    .dash-user {
+        gap: 9px;
+    }
+
+    .dash-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .btn-logout {
+        min-width: auto;
+
+        padding: 0 15px;
+
+        height: 40px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+
+        padding: 22px;
+
+        gap: 15px;
+    }
+
+    .welcome p {
+        font-size: 14px;
+    }
+
+    .dash-card {
+        padding: 24px;
+    }
+
+    .messages-table-wrap {
+        border-radius: 16px;
+    }
+
+    .modal-box {
+        padding: 25px;
+    }
+
+    .login-box {
+        padding: 32px 25px;
+    }
+
+    .login-title {
+        font-size: 27px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .dash-topbar {
+        flex-direction: column;
+    }
+
+    .dash-user {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}

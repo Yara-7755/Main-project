@@ -1,7 +1,6 @@
 <?php
 header("Content-Type: application/json");
-require_once "classes/Skill.php";
-
+require_once __DIR__ . "/../classes/Skill.php";
 $skill  = new Skill();
 $skills = $skill->getAll();
 
